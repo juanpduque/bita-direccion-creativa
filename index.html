@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bita Cuartas · Dirección Creativa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#FF3409;--ink:#1a1a1a;--ink70:rgba(26,26,26,.7);--paper:#fff;--line:rgba(26,26,26,.14);
+    --fucsia:#C6538C;--oliva:#5C5A2E;--coral:#F3A47B;--morado:#8E6FA8;--oro:#C9A24B;--crema:#F3ECE2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:'EB Garamond',Georgia,serif;font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 40px}
+  .label{font-family:'Archivo',sans-serif;text-transform:uppercase;letter-spacing:.22em;font-size:12px;font-weight:600}
+  a{text-decoration:none;color:inherit}
+  @media(max-width:720px){.wrap{padding:0 22px}}
+
+  /* Topbar */
+  .topbar{display:flex;justify-content:space-between;align-items:center;padding:26px 0;border-bottom:1px solid var(--line)}
+  .logo{font-family:'Archivo',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);font-size:18px}
+  .topbar nav a{font-family:'Archivo',sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:600;color:var(--ink70);margin-left:26px}
+  .topbar nav a:hover{color:var(--accent)}
+
+  /* Hero */
+  header.hero{padding:80px 0 60px;border-bottom:1px solid var(--line)}
+  .hero .kick{color:var(--accent);margin-bottom:22px}
+  .hero h1{font-family:'Oswald',sans-serif;font-weight:700;text-transform:uppercase;
+    font-size:clamp(52px,11vw,132px);line-height:.86;letter-spacing:-.01em}
+  .hero h1 .accent{color:var(--accent)}
+  .hero p{font-style:italic;font-size:clamp(19px,2.2vw,26px);color:var(--ink);max-width:720px;margin-top:24px}
+
+  section{padding:60px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:26px;flex-wrap:wrap;gap:10px}
+  h2{font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;font-size:clamp(24px,4vw,40px);line-height:1}
+  .sec-head .count{font-family:'Archivo',sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink70)}
+
+  /* Guide feature card */
+  .feature{display:grid;grid-template-columns:1.1fr 1fr;border:1px solid var(--line);border-radius:3px;overflow:hidden;transition:.2s}
+  .feature:hover{box-shadow:0 12px 40px rgba(0,0,0,.08);transform:translateY(-2px)}
+  .feature .thumb{background:var(--accent);min-height:230px;display:flex;align-items:center;justify-content:center;padding:30px}
+  .feature .thumb span{font-family:'Oswald',sans-serif;font-weight:700;text-transform:uppercase;color:#fff;font-size:clamp(28px,4vw,46px);line-height:.9;text-align:center}
+  .feature .body{padding:34px 34px}
+  .feature .kindtag{font-family:'Archivo',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  .feature h3{font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:28px;margin:8px 0 12px;color:var(--ink)}
+  .feature p{color:var(--ink70);margin-bottom:18px}
+  .cta{font-family:'Archivo',sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  @media(max-width:720px){.feature{grid-template-columns:1fr}}
+
+  /* Moodboard grid */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  .mb{border:1px solid var(--line);border-radius:3px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+  .mb:hover{box-shadow:0 12px 40px rgba(0,0,0,.08);transform:translateY(-2px)}
+  .mb .thumb{height:170px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr)}
+  .mb .thumb i{display:block}
+  .mb .body{padding:20px 20px 22px}
+  .mb .num{font-family:'Oswald',sans-serif;color:var(--accent);font-size:13px;letter-spacing:.1em}
+  .mb h3{font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:24px;margin:2px 0 8px;color:var(--ink)}
+  .mb p{font-size:15px;color:var(--ink70);font-style:italic;margin-bottom:14px;flex:1}
+  .mb .cta{font-size:11px}
+
+  /* Empty state */
+  .empty{border:1px dashed var(--accent);border-radius:3px;padding:26px;background:rgba(255,52,9,.04);color:var(--ink70)}
+  .empty b{color:var(--ink)}
+
+  footer{padding:48px 0 80px;text-align:center;color:var(--ink70)}
+  footer .mark{font-family:'Archivo',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.2em;color:var(--accent);font-size:14px}
+  footer p{font-size:14px;margin-top:8px}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="topbar">
+    <div class="logo">Bita Cuartas</div>
+    <nav>
+      <a href="#guia">Guía</a>
+      <a href="#moodboards">Moodboards</a>
+      <a href="https://www.bitacuartas.com/" target="_blank">Portfolio</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kick label">Espacio de dirección creativa</div>
+    <h1>Dirección<br><span class="accent">Creativa</span></h1>
+    <p>El taller detrás de las imágenes: la guía que define mi identidad visual y los moodboards donde exploro cada concepto antes de dispararlo.</p>
+  </div>
+</header>
+
+<section id="guia">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>La guía</h2>
+      <span class="count">Base viva · v1</span>
+    </div>
+    <a class="feature" href="bita-cuartas-direccion-creativa-v1.html">
+      <div class="thumb"><span>Guía de<br>Dirección<br>Creativa</span></div>
+      <div class="body">
+        <div class="kindtag">Documento base</div>
+        <h3>Identidad Visual</h3>
+        <p>Esencia y ADN, territorio conceptual, paleta, tipografía, lenguaje fotográfico, el motor de moodboards y los ejes de evolución. El norte estético desde el que se construye todo lo demás.</p>
+        <div class="cta">Abrir la guía →</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section id="moodboards">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Moodboards</h2>
+      <span class="count" id="mb-count">3 series</span>
+    </div>
+    <!-- MOODBOARD_CARDS_START : el skill inserta nuevas cards justo debajo de esta línea -->
+    <div class="grid" id="mb-grid">
+
+      <a class="mb" href="moodboard-01-vanidad.html">
+        <div class="thumb">
+          <i style="background:var(--fucsia)"></i><i style="background:var(--coral)"></i><i style="background:var(--morado)"></i>
+          <i style="background:var(--oliva)"></i><i style="background:var(--oro)"></i><i style="background:var(--crema)"></i>
+        </div>
+        <div class="body">
+          <div class="num">Moodboard 01</div>
+          <h3>Vanidad</h3>
+          <p>La belleza que se mira a sí misma y a la vez se marchita. Un vanitas pop.</p>
+          <div class="cta">Ver moodboard →</div>
+        </div>
+      </a>
+
+      <a class="mb" href="moodboard-derrame/moodboard-02-derrame.html">
+        <div class="thumb">
+          <i style="background:#A61E22"></i><i style="background:#C7443B"></i><i style="background:#6D6D6A"></i>
+          <i style="background:#B9B7B1"></i><i style="background:#8A2A22"></i><i style="background:#F3EEE6"></i>
+        </div>
+        <div class="body">
+          <div class="num">Moodboard 02</div>
+          <h3>Derrame</h3>
+          <p>Nadie llora aquí. Solo la leche encuentra el borde quebrado y se va sin permiso.</p>
+          <div class="cta">Ver moodboard →</div>
+        </div>
+      </a>
+
+      <a class="mb" href="moodboard-03-jardin-tibio.html">
+        <div class="thumb">
+          <i style="background:#F4E39C"></i><i style="background:#FBF2C9"></i><i style="background:#F1D4A3"></i>
+          <i style="background:#6C7A3B"></i><i style="background:#AECBD4"></i><i style="background:#F8F2DE"></i>
+        </div>
+        <div class="body">
+          <div class="num">Moodboard 03</div>
+          <h3>El Jardín Tibio</h3>
+          <p>El chocolate se deshace en agua clara y las frutas te devuelven la mirada.</p>
+          <div class="cta">Ver moodboard →</div>
+        </div>
+      </a>
+
+    </div>
+    <!-- MOODBOARD_CARDS_END -->
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="mark">Bita Cuartas</div>
+    <p>Dirección creativa · Guía + moodboards<br>Cada nuevo moodboard creado con el skill se suma aquí.</p>
+  </div>
+</footer>
+
+</body>
+</html>

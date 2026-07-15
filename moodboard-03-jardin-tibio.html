@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moodboard · El Jardín Tibio · Bita Cuartas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* === Identidad Bita Cuartas — no cambiar los tokens de marca === */
+  :root{
+    --accent:#FF3409;--ink:#1a1a1a;--ink70:rgba(26,26,26,.7);--paper:#fff;--line:rgba(26,26,26,.14);
+    /* Clima de color: MIEL AHOGADA — amarillos pastel + tensión Bosco/agua */
+    --c1:#F4E39C;--c2:#FBF2C9;--c3:#F1D4A3;--c4:#6C7A3B;--c5:#AECBD4;--crema:#F8F2DE;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:'EB Garamond',Georgia,serif;font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 40px}
+  .label{font-family:'Archivo',sans-serif;text-transform:uppercase;letter-spacing:.22em;font-size:12px;font-weight:600}
+  p{color:var(--ink70);margin-bottom:14px}p strong{color:var(--ink);font-weight:600}
+  a{color:var(--accent)}
+  @media(max-width:720px){.wrap{padding:0 22px}}
+
+  header.cover{padding:70px 0 48px;border-bottom:1px solid var(--line)}
+  .cover .kick{color:var(--accent);margin-bottom:20px}
+  .cover h1{font-family:'Oswald',sans-serif;font-weight:700;text-transform:uppercase;
+    font-size:clamp(56px,13vw,150px);line-height:.86;color:var(--accent);letter-spacing:-.01em}
+  .cover .tagline{font-style:italic;font-size:clamp(20px,2.4vw,28px);color:var(--ink);max-width:760px;margin-top:22px}
+  .cover .meta{margin-top:30px;display:flex;gap:36px;flex-wrap:wrap;color:var(--ink70)}
+  .cover .meta .label{color:var(--ink);display:block;margin-bottom:3px}
+
+  section{padding:52px 0;border-bottom:1px solid var(--line)}
+  .sec-num{font-family:'Oswald',sans-serif;font-size:13px;color:var(--accent);letter-spacing:.12em;margin-bottom:8px}
+  h2{font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;font-size:clamp(26px,4.5vw,44px);line-height:1;margin-bottom:20px}
+
+  /* Tablero visual */
+  .board{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:120px;gap:12px;margin-top:8px}
+  .tile{border-radius:2px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:12px;color:#fff}
+  .tile .cap{font-family:'Archivo',sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:.06em;line-height:1.25;position:relative;z-index:2;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+  .tile .slot{position:absolute;top:8px;right:10px;font-family:'Archivo',sans-serif;font-size:10px;letter-spacing:.1em;background:rgba(0,0,0,.3);padding:2px 6px;border-radius:20px;z-index:2}
+  .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+  .tile:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.35));z-index:1}
+  .tile.dark .cap{color:#fff}
+  .tile.lite:before{background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.22))}
+  .tile.lite .cap{color:var(--ink);text-shadow:none}
+  .tile.lite .slot{background:rgba(26,26,26,.14);color:var(--ink)}
+  .span2{grid-column:span 2}.span3{grid-column:span 3}.row2{grid-row:span 2}
+  @media(max-width:720px){.board{grid-template-columns:repeat(2,1fr);grid-auto-rows:110px}.span2,.span3{grid-column:span 2}.row2{grid-row:span 1}}
+
+  /* Swatches */
+  .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin-top:6px}
+  .sw{border:1px solid var(--line);border-radius:2px;overflow:hidden}
+  .sw .chip{height:70px}.sw .info{padding:8px 10px}
+  .sw .name{font-family:'Archivo',sans-serif;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+  .sw .hex{font-family:'Archivo',sans-serif;font-size:11px;color:var(--ink70)}
+
+  /* Referencias */
+  .refs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:8px}
+  .ref{border:1px solid var(--line);border-radius:2px;overflow:hidden;display:flex;flex-direction:column}
+  .ref img{width:100%;height:170px;object-fit:cover;display:block}
+  .ref .rquote{padding:18px;font-style:italic;color:var(--ink);border-left:3px solid var(--accent);background:var(--crema);flex:1}
+  .ref .rbody{padding:14px 16px}
+  .ref .rkind{font-family:'Archivo',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--accent)}
+  .ref .rtitle{font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:16px;margin:4px 0 6px}
+  .ref .rwhat{font-size:15px;color:var(--ink70)}
+
+  ol.shots{margin:0 0 0 22px}ol.shots li{margin-bottom:10px;color:var(--ink70)}ol.shots li b{color:var(--ink)}
+
+  .recipe{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:10px}
+  .card{border:1px solid var(--line);border-radius:2px;padding:18px;background:var(--crema)}
+  .card .n{font-family:'Oswald',sans-serif;color:var(--accent);font-size:24px;font-weight:700}
+  .card h4{font-family:'Archivo',sans-serif;text-transform:uppercase;letter-spacing:.08em;font-size:12px;margin:5px 0 7px;color:var(--ink)}
+  .card p{font-size:14px;margin:0}
+
+  footer{padding:44px 0 70px;text-align:center;color:var(--ink70)}
+  footer .mark{font-family:'Archivo',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.2em;color:var(--accent);font-size:14px}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="wrap">
+    <div class="kick label">Moodboard 03 · Bita Cuartas · Dirección de arte</div>
+    <h1>El Jardín Tibio</h1>
+    <div class="tagline">El chocolate se deshace en agua clara y las frutas te devuelven la mirada — un edén de papel que ríe por dentro sin enseñar los dientes.</div>
+    <div class="meta">
+      <div><span class="label">Clima de color</span>Miel Ahogada · amarillo pastel + verde Bosco + agua</div>
+      <div><span class="label">Prop firma</span>Chocolates</div>
+      <div><span class="label">Gesto que rompe</span>Ojos donde no van</div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="sec-num">01 / Tablero visual</div>
+    <h2>La atmósfera</h2>
+    <p>Cada bloque es un plano previsto. Los <b>[AI]</b> marcan espacios para incrustar imágenes generadas; el color de cada tile fija la temperatura mientras tanto. La alegría no se dice: se filtra por la luz tibia y el absurdo dulce.</p>
+    <div class="board">
+      <div class="tile lite span3 row2" style="background:var(--c1)"><span class="slot">[AI]</span><span class="cap">Papel pastel medio hundido en agua — se vuelve translúcido donde se moja</span></div>
+      <div class="tile lite span3" style="background:var(--c3)"><span class="slot">[AI]</span><span class="cap">Un chocolate deshaciéndose en un charco pálido, nube marrón floreciendo</span></div>
+      <div class="tile dark span2" style="background:var(--c4)"><span class="slot">[AI]</span><span class="cap">La fruta que parpadea — un ojo alojado donde debería ir la pulpa</span></div>
+      <div class="tile lite" style="background:var(--c2)"><span class="slot">[AI]</span><span class="cap">Enjambre de ojos-semilla</span></div>
+      <div class="tile dark span2" style="background:var(--c5)"><span class="slot">[AI]</span><span class="cap">Reflejo en el charco — un ojo más nítido que la cara</span></div>
+      <div class="tile lite span2" style="background:var(--c1)"><span class="slot">[AI]</span><span class="cap">Manos ofreciendo un chocolate del tamaño de un rostro</span></div>
+      <div class="tile lite span2" style="background:var(--c3)"><span class="slot">[AI]</span><span class="cap">Pájaros de papel plegado flotando, tinta corriéndose en el agua</span></div>
+      <div class="tile dark span2" style="background:var(--c4)"><span class="slot">[AI]</span><span class="cap">La mancha después: dulce marrón sobre piel, no el mordisco</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-num">02 / Clima de color</div>
+    <h2>Miel Ahogada</h2>
+    <p>Amarillos pastel que mandan — mantequilla, crema-limón, durazno pálido — como una luz de tarde que llega tarde. Los tensa el <strong>verde musgo de El Bosco</strong> (esa sombra vegetal de sus paneles) y el <strong>azul-agua translúcido</strong> que moja todo. El naranja firma queda para el detalle que quema.</p>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#F4E39C"></div><div class="info"><div class="name">Mantequilla</div><div class="hex">#F4E39C</div></div></div>
+      <div class="sw"><div class="chip" style="background:#FBF2C9"></div><div class="info"><div class="name">Crema-limón</div><div class="hex">#FBF2C9</div></div></div>
+      <div class="sw"><div class="chip" style="background:#F1D4A3"></div><div class="info"><div class="name">Durazno pálido</div><div class="hex">#F1D4A3</div></div></div>
+      <div class="sw"><div class="chip" style="background:#6C7A3B"></div><div class="info"><div class="name">Musgo Bosco</div><div class="hex">#6C7A3B</div></div></div>
+      <div class="sw"><div class="chip" style="background:#AECBD4"></div><div class="info"><div class="name">Agua translúcida</div><div class="hex">#AECBD4</div></div></div>
+      <div class="sw"><div class="chip" style="background:#FF3409"></div><div class="info"><div class="name">Naranja firma</div><div class="hex">#FF3409</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-num">03 / Referencias</div>
+    <h2>De dónde bebe</h2>
+    <p>Cada referencia en su forma. Debajo, qué gesto traducir de ella — nunca la superficie, sí el mecanismo.</p>
+    <div class="refs">
+      <div class="ref">
+        <div class="rquote">"El Bosco — El jardín de las delicias. Me obsesiona cómo mezcla criaturas, frutas gigantes, cáscaras y cuerpos como si fuera lo más natural. Nada está donde debería y aun así todo se ve dulce, casi de juguete."</div>
+        <div class="rbody"><div class="rkind">Explicación · El Bosco</div><div class="rwhat">Qué traducir: la lógica del sueño — escala absurda, elementos híbridos y orgánicos, la extrañeza servida como si fuera dulzura. No copiar el infierno; robarle el catálogo de rarezas.</div></div>
+      </div>
+      <div class="ref">
+        <div class="rbody"><div class="rkind">Link · Obra de referencia</div><div class="rtitle"><a href="https://es.wikipedia.org/wiki/El_jard%C3%ADn_de_las_delicias" target="_blank">El jardín de las delicias (panel central)</a></div><div class="rwhat">Qué traducir: la densidad de detalles pequeños repartidos sobre un fondo claro y plano — muchos micro-eventos raros en vez de un solo sujeto central.</div></div>
+      </div>
+      <div class="ref">
+        <div class="rquote">"Frutas transparentes y burbujas de vidrio con gente adentro. La idea de encapsular algo vivo dentro de algo frágil — un ojo dentro de una gota, un chocolate dentro de una burbuja de agua."</div>
+        <div class="rbody"><div class="rkind">Explicación · Detalle boscano</div><div class="rwhat">Qué traducir: el continente frágil y transparente (agua, vidrio, papel mojado) conteniendo algo que mira o que se derrite.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-num">04 / Shot list</div>
+    <h2>Planos para la serie</h2>
+    <ol class="shots">
+      <li><b>Bautismo de papel.</b> Una hoja amarillo mantequilla entra en agua clara; se vuelve translúcida y se le transparenta lo que tiene escrito. Sólo el borde seco sigue rígido.</li>
+      <li><b>El deshielo dulce.</b> Un cuadrito de chocolate abandonado en un plato de agua pálida, soltando una nube marrón que se expande lenta. Nadie lo come; sólo se disuelve.</li>
+      <li><b>La fruta que mira.</b> Donde iría la pulpa, un ojo húmedo, abierto. Sobre fondo plano mantequilla, luz pareja de estudio. La rareza servida como bodegón.</li>
+      <li><b>Manos que ofrecen de más.</b> Dos manos presentando un chocolate del tamaño de una cara. La alegría está en el exceso absurdo, no en una sonrisa.</li>
+      <li><b>Charco confesional.</b> El reflejo del modelo en un charco de agua tibia — deformado, y un solo ojo del reflejo más nítido que el rostro real de arriba.</li>
+      <li><b>Bandada plegada.</b> Pájaros de papel flotando sobre agua verde-musgo, la tinta corriéndose en hilos bajo cada uno. Origami que empieza a ahogarse y aún así flota.</li>
+      <li><b>El después, no el mordisco.</b> Una mancha de chocolate corrida sobre piel o sobre papel crema. Se muestra la consecuencia, jamás la boca comiendo.</li>
+      <li><b>Semillero de ojos.</b> Ojos diminutos repartidos como pepitas sobre pétalos pálidos y gotas de agua — el detalle boscano en miniatura, casi decorativo.</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-num">05 / Los 6 elementos</div>
+    <h2>Receta</h2>
+    <div class="recipe">
+      <div class="card"><div class="n">01</div><h4>Concepto</h4><p>Alegría — traducida como dulzura tibia y absurdo luminoso, nunca como sonrisa literal.</p></div>
+      <div class="card"><div class="n">02</div><h4>Clima de color</h4><p>Amarillo pastel al mando (mantequilla, crema-limón, durazno), tensado por verde Bosco y agua.</p></div>
+      <div class="card"><div class="n">03</div><h4>Textura / material</h4><p>Papel y agua — lo que se moja, se transparenta, se pliega y se corre.</p></div>
+      <div class="card"><div class="n">04</div><h4>Referencia</h4><p>El Bosco — su catálogo de elementos inusuales e híbridos, la extrañeza servida dulce.</p></div>
+      <div class="card"><div class="n">05</div><h4>Prop firma</h4><p>Chocolates — deshaciéndose, ofrecidos en exceso, dejando su mancha.</p></div>
+      <div class="card"><div class="n">06</div><h4>Gesto que rompe</h4><p>Ojos donde no van — en la fruta, en el charco, como semillas. La mirada extraña.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="mark">Bita Cuartas</div>
+    <p style="margin-top:8px;font-size:14px">Moodboard 03 · El Jardín Tibio</p>
+  </div>
+</footer>
+
+</body>
+</html>

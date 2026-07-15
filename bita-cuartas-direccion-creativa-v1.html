@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bita Cuartas · Guía de Dirección Creativa v1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#FF3409;
+    --ink:#1a1a1a;
+    --ink70:rgba(26,26,26,.7);
+    --paper:#ffffff;
+    --line:rgba(26,26,26,.14);
+    /* paleta pop editorial */
+    --fucsia:#C6538C;
+    --oliva:#5C5A2E;
+    --coral:#F3A47B;
+    --morado:#8E6FA8;
+    --crema:#F3ECE2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);color:var(--ink);
+    font-family:'EB Garamond',Georgia,serif;
+    font-size:18px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1000px;margin:0 auto;padding:0 40px}
+  .label{font-family:'Archivo',sans-serif;text-transform:uppercase;letter-spacing:.22em;font-size:12px;font-weight:600}
+  .accent{color:var(--accent)}
+
+  /* ---- Portada ---- */
+  header.cover{padding:90px 0 70px;border-bottom:1px solid var(--line)}
+  .cover .kicker{color:var(--accent);margin-bottom:26px}
+  .cover h1{
+    font-family:'Oswald',sans-serif;font-weight:700;
+    font-size:clamp(56px,11vw,140px);line-height:.9;
+    text-transform:uppercase;color:var(--accent);letter-spacing:-.01em;
+  }
+  .cover h1 .sub{display:block;color:var(--ink);font-weight:400}
+  .cover .meta{margin-top:34px;display:flex;gap:40px;flex-wrap:wrap;color:var(--ink70)}
+  .cover .meta div span{display:block}
+  .cover .meta .label{color:var(--ink);margin-bottom:4px}
+
+  /* ---- Secciones ---- */
+  section{padding:64px 0;border-bottom:1px solid var(--line)}
+  .sec-num{font-family:'Oswald',sans-serif;font-size:14px;color:var(--accent);letter-spacing:.1em;margin-bottom:10px}
+  h2{font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;
+     font-size:clamp(30px,5vw,52px);line-height:1;letter-spacing:.01em;margin-bottom:26px}
+  h3{font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;
+     font-size:20px;letter-spacing:.04em;margin:30px 0 12px}
+  p{margin-bottom:16px;color:var(--ink70)}
+  p strong,li strong{color:var(--ink);font-weight:600}
+  .lead{font-size:22px;color:var(--ink);font-style:italic;line-height:1.5;max-width:800px}
+  ul{margin:0 0 16px 20px;color:var(--ink70)}
+  li{margin-bottom:8px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  @media(max-width:720px){.cols{grid-template-columns:1fr}.wrap{padding:0 24px}}
+
+  blockquote{border-left:3px solid var(--accent);padding-left:22px;margin:24px 0;
+    font-style:italic;font-size:21px;color:var(--ink);max-width:760px}
+
+  /* ---- Paleta ---- */
+  .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:8px}
+  .sw{border:1px solid var(--line);border-radius:2px;overflow:hidden}
+  .sw .chip{height:96px}
+  .sw .info{padding:10px 12px}
+  .sw .name{font-family:'Archivo',sans-serif;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink)}
+  .sw .hex{font-family:'Archivo',sans-serif;font-size:12px;color:var(--ink70);letter-spacing:.05em}
+
+  /* ---- Tipografía specimens ---- */
+  .type-spec{border:1px solid var(--line);border-radius:2px;padding:26px;margin-bottom:16px}
+  .type-spec .big-osw{font-family:'Oswald',sans-serif;font-weight:700;text-transform:uppercase;font-size:46px;line-height:.95;color:var(--ink)}
+  .type-spec .big-gar{font-family:'EB Garamond',serif;font-style:italic;font-size:30px;color:var(--ink)}
+  .type-spec .big-arch{font-family:'Archivo',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.22em;font-size:16px;color:var(--ink)}
+  .type-spec .role{margin-top:14px;color:var(--ink70);font-size:16px}
+
+  /* ---- Motor de moodboards ---- */
+  .recipe{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-top:12px}
+  .card{border:1px solid var(--line);border-radius:2px;padding:20px;background:var(--crema)}
+  .card .n{font-family:'Oswald',sans-serif;color:var(--accent);font-size:26px;font-weight:700}
+  .card h4{font-family:'Archivo',sans-serif;text-transform:uppercase;letter-spacing:.08em;font-size:13px;margin:6px 0 8px;color:var(--ink)}
+  .card p{font-size:15px;margin:0}
+
+  .open{border:1px dashed var(--accent);border-radius:2px;padding:18px 22px;margin:12px 0;background:rgba(255,52,9,.04)}
+  .open .label{color:var(--accent)}
+  .open p{margin:8px 0 0}
+
+  footer{padding:56px 0 80px;text-align:center;color:var(--ink70)}
+  footer .mark{font-family:'Archivo',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.2em;color:var(--accent);font-size:15px}
+
+  .tag{display:inline-block;font-family:'Archivo',sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:.08em;
+    border:1px solid var(--line);border-radius:40px;padding:5px 12px;margin:4px 6px 4px 0;color:var(--ink70)}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="wrap">
+    <div class="kicker label">Guía de Dirección Creativa · v1 · Julio 2026</div>
+    <h1>Bita Cuartas<span class="sub">Dirección Creativa</span></h1>
+    <div class="meta">
+      <div><span class="label">Disciplina</span><span>Fotografía de moda editorial</span></div>
+      <div><span class="label">Territorio</span><span>Surrealismo pop · lo absurdo</span></div>
+      <div><span class="label">Propósito</span><span>Base para evolucionar y crear moodboards</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="como-usar">
+  <div class="wrap">
+    <div class="sec-num">00 / Cómo usar esta guía</div>
+    <h2>Un documento vivo</h2>
+    <p>Esto no es un manual cerrado, es tu <strong>brújula creativa</strong>. Captura el ADN de lo que ya construiste en bitacuartas.com como punto de partida (v1) y deja secciones abiertas para <strong>evolucionar</strong>. Cada vez que me compartas una paleta, una referencia de otra arte o una idea, la sumamos aquí y la traducimos en piezas concretas para tus próximos moodboards.</p>
+    <p>Léela en dos modos: como <strong>espejo</strong> (¿esto sigue siendo yo?) y como <strong>trampolín</strong> (¿hacia dónde quiero empujarlo?).</p>
+  </div>
+</section>
+
+<section id="esencia">
+  <div class="wrap">
+    <div class="sec-num">01 / Esencia</div>
+    <h2>El ADN</h2>
+    <p class="lead">Convierto lo ordinario en un lienzo donde lo absurdo y lo surreal se entrelazan.</p>
+    <div class="cols" style="margin-top:26px">
+      <div>
+        <p>Eres fotógrafa de moda con más de 10 años de trayectoria y proyectos entre Colombia, Argentina, Brasil, Perú y Cuba, publicada en editoriales de varios países. Pero lo que te distingue no es el currículum: es la <strong>mirada</strong>.</p>
+        <p>Tu trabajo toma objetos cotidianos y los descontextualiza hasta volverlos extraños, sensuales y con humor. La moda es el vehículo; el <strong>concepto surrealista</strong> es el destino.</p>
+      </div>
+      <div>
+        <h3>Tres verdades de marca</h3>
+        <ul>
+          <li><strong>Conceptual antes que bonito.</strong> La imagen cuenta una idea, no solo muestra ropa.</li>
+          <li><strong>Absurdo con intención.</strong> El humor y lo surreal son herramientas, no accidentes.</li>
+          <li><strong>Pop y sensorial.</strong> Color saturado, texturas táctiles, deseo.</li>
+        </ul>
+      </div>
+    </div>
+    <blockquote>"La fotografía, extraordinaria por naturaleza, te permite narrar historias que trascienden lo ordinario."</blockquote>
+  </div>
+</section>
+
+<section id="territorio">
+  <div class="wrap">
+    <div class="sec-num">02 / Territorio conceptual</div>
+    <h2>Los mundos que habito</h2>
+    <p>Estos son los temas recurrentes que ya viven en tu obra. Sirven como "cajones" para clasificar ideas y como semillas de series futuras.</p>
+    <div class="cols">
+      <div>
+        <h3>La mirada / el ojo</h3>
+        <p>Motivo firma: ojos, globos oculares, la idea de ser observado y de desear. "Eyes That Desire". El ojo como joya, como fruto, como obsesión.</p>
+        <h3>Lo ordinario descontextualizado</h3>
+        <p>Frutas, periódicos, objetos de casa convertidos en esculturas absurdas. Bodegón surrealista con tensión.</p>
+      </div>
+      <div>
+        <h3>El cuerpo fragmentado</h3>
+        <p>Manos, gestos, guantes. El cuerpo como gráfico, no como retrato completo.</p>
+        <h3>Sensualidad y pecado</h3>
+        <p>"Peccato Carnalle", "Kiss Me". El deseo tratado con estética pop, sin solemnidad.</p>
+      </div>
+    </div>
+    <p style="margin-top:10px"><span class="tag">Ojo · deseo</span><span class="tag">Bodegón surreal</span><span class="tag">Cuerpo fragmentado</span><span class="tag">Humor pop</span><span class="tag">Texturas táctiles</span><span class="tag">Objeto cotidiano</span></p>
+  </div>
+</section>
+
+<section id="color">
+  <div class="wrap">
+    <div class="sec-num">03 / Color</div>
+    <h2>Paleta</h2>
+    <div class="cols" style="grid-template-columns:1fr 1fr">
+      <div>
+        <h3>Sistema de marca</h3>
+        <p>Base <strong>blanco absoluto</strong> que deja respirar a las imágenes, tinta casi negra para texto y un único <strong>naranja-rojo eléctrico</strong> como firma. Ese acento es tu voz gráfica: úsalo en titulares, links y detalles, nunca diluido.</p>
+      </div>
+      <div>
+        <h3>Paleta editorial (de las fotos)</h3>
+        <p>Los colores pop que aparecen en tus escenas. Son la "temperatura" saturada de tu mundo. Sirven de arranque para climas de moodboard.</p>
+      </div>
+    </div>
+    <h3>Marca</h3>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#FF3409"></div><div class="info"><div class="name">Naranja firma</div><div class="hex">#FF3409</div></div></div>
+      <div class="sw"><div class="chip" style="background:#1a1a1a"></div><div class="info"><div class="name">Tinta</div><div class="hex">#1A1A1A</div></div></div>
+      <div class="sw"><div class="chip" style="background:#ffffff;border-bottom:1px solid var(--line)"></div><div class="info"><div class="name">Papel</div><div class="hex">#FFFFFF</div></div></div>
+    </div>
+    <h3>Editorial pop</h3>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#C6538C"></div><div class="info"><div class="name">Fucsia</div><div class="hex">#C6538C</div></div></div>
+      <div class="sw"><div class="chip" style="background:#5C5A2E"></div><div class="info"><div class="name">Oliva</div><div class="hex">#5C5A2E</div></div></div>
+      <div class="sw"><div class="chip" style="background:#F3A47B"></div><div class="info"><div class="name">Coral / durazno</div><div class="hex">#F3A47B</div></div></div>
+      <div class="sw"><div class="chip" style="background:#8E6FA8"></div><div class="info"><div class="name">Morado</div><div class="hex">#8E6FA8</div></div></div>
+      <div class="sw"><div class="chip" style="background:#F3ECE2"></div><div class="info"><div class="name">Crema</div><div class="hex">#F3ECE2</div></div></div>
+    </div>
+    <div class="open">
+      <div class="label">Abierto para evolucionar</div>
+      <p>Aquí sumaremos las <strong>paletas nuevas</strong> que me compartas. Idea de evolución: definir 3–4 "climas de color" con nombre propio (ej. un clima frío-metálico, uno terroso-carnal) para que cada serie tenga temperatura reconocible.</p>
+    </div>
+  </div>
+</section>
+
+<section id="tipografia">
+  <div class="wrap">
+    <div class="sec-num">04 / Tipografía</div>
+    <h2>Voz tipográfica</h2>
+    <p>Tu sistema juega con un contraste fuerte: una <strong>condensada monumental</strong> para gritar, una <strong>serif clásica en itálica</strong> para susurrar, y una <strong>sans en versalitas</strong> para ordenar. Ese choque entre lo grande-industrial y lo elegante-literario es muy tuyo.</p>
+    <div class="type-spec">
+      <div class="big-osw">Fashion Photography</div>
+      <div class="role"><strong>Oswald</strong> (condensada) — Titulares, portadas, nombres de serie. En mayúsculas, tamaño grande. El gesto dramático.</div>
+    </div>
+    <div class="type-spec">
+      <div class="big-gar">Lo ordinario toma una nueva vida.</div>
+      <div class="role"><strong>Adobe Garamond Pro</strong> (serif, itálica) — Statements, textos de cuerpo, descripciones. Aporta lo poético y editorial.</div>
+    </div>
+    <div class="type-spec">
+      <div class="big-arch">Selected Work · About · Press</div>
+      <div class="role"><strong>Proxima Nova</strong> (sans) — Navegación, etiquetas, pies. Versalitas con tracking amplio. La estructura discreta.</div>
+    </div>
+    <p style="font-size:15px;color:var(--ink70)">Nota: esta guía usa Oswald real; EB Garamond y Archivo sustituyen a Garamond Pro y Proxima Nova solo para visualizar aquí.</p>
+  </div>
+</section>
+
+<section id="lenguaje">
+  <div class="wrap">
+    <div class="sec-num">05 / Lenguaje fotográfico</div>
+    <h2>Cómo se ve una foto tuya</h2>
+    <div class="cols">
+      <div>
+        <h3>Composición</h3>
+        <p>Sujeto centrado, casi de catálogo, pero con un elemento que rompe la lógica. Fondos de color plano y sólido. Objeto como escultura.</p>
+        <h3>Luz</h3>
+        <p>Clara, pareja, publicitaria. Nada de dramatismo oscuro: el surrealismo vive a plena luz, lo que lo hace más perturbador.</p>
+      </div>
+      <div>
+        <h3>Styling &amp; props</h3>
+        <p>Props cotidianos llevados al absurdo (frutas, ojos, periódicos, guantes). El styling es co-protagonista, no adorno.</p>
+        <h3>Paleta por escena</h3>
+        <p>Cada imagen suele mandar con 2–3 colores saturados en armonía o choque deliberado. Alto contraste cromático.</p>
+      </div>
+    </div>
+    <div class="open">
+      <div class="label">Abierto para evolucionar</div>
+      <p>Referencias de <strong>otras artes</strong> (pintura, escultura, cine, arte objeto) entran aquí. Buscamos: ¿qué gesto de esa obra puedo traducir a luz, prop o composición?</p>
+    </div>
+  </div>
+</section>
+
+<section id="motor">
+  <div class="wrap">
+    <div class="sec-num">06 / Motor de moodboards</div>
+    <h2>Receta para armar un moodboard</h2>
+    <p>Para que cada moodboard futuro sea coherente con tu identidad y a la vez la empuje, arma cada tablero eligiendo una pieza de cada capa:</p>
+    <div class="recipe">
+      <div class="card"><div class="n">1</div><h4>Concepto</h4><p>Una idea o palabra ancla (deseo, vigilancia, gula...). El "por qué" de la serie.</p></div>
+      <div class="card"><div class="n">2</div><h4>Clima de color</h4><p>2–4 colores de la paleta editorial + uno nuevo que la tensione.</p></div>
+      <div class="card"><div class="n">3</div><h4>Textura / material</h4><p>Lo táctil: satén, vidrio, piel, fruta, metal. El tacto de la imagen.</p></div>
+      <div class="card"><div class="n">4</div><h4>Referencia de otra arte</h4><p>Una obra ajena (pintura, cine, escultura) como chispa, no como copia.</p></div>
+      <div class="card"><div class="n">5</div><h4>Prop firma</h4><p>El objeto absurdo que ancla la serie a tu mundo (ojo, mano, fruta).</p></div>
+      <div class="card"><div class="n">6</div><h4>Gesto que rompe</h4><p>El detalle surreal que vuelve extraordinario lo ordinario.</p></div>
+    </div>
+    <p style="margin-top:22px">Regla de oro: si un moodboard tiene concepto + gesto que rompe, ya es tuyo. Si solo tiene colores bonitos, todavía no.</p>
+  </div>
+</section>
+
+<section id="evolucion">
+  <div class="wrap">
+    <div class="sec-num">07 / Ejes de evolución</div>
+    <h2>Hacia dónde crecer</h2>
+    <p>Elegiste <strong>evolucionar</strong> la identidad, no solo mantenerla. Estas son hipótesis de crecimiento para probar con tus referencias; no son obligaciones, son direcciones.</p>
+    <ul>
+      <li><strong>Profundizar el concepto.</strong> Pasar de imágenes sueltas a series con narrativa y título fuerte, cada una con su clima de color propio.</li>
+      <li><strong>Ampliar el vocabulario de props.</strong> Más allá del ojo: construir un repertorio de símbolos recurrentes que la gente reconozca como "tuyos".</li>
+      <li><strong>Cruzar con otras artes.</strong> Usar pintura, escultura y cine como fuente conceptual para no repetirte.</li>
+      <li><strong>Sistematizar lo gráfico.</strong> Que el naranja firma y la dupla Oswald + serif aparezcan también en presentaciones, portafolio y redes, no solo en la web.</li>
+    </ul>
+    <div class="open">
+      <div class="label">Bitácora de referencias</div>
+      <p>A partir de aquí registraremos cada paleta, referencia e idea que me pases: qué es, qué te atrae de ella y cómo la traducimos a tu lenguaje. Este será el corazón vivo del documento.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="mark">Bita Cuartas</div>
+    <p style="margin-top:10px;font-size:14px">Guía de Dirección Creativa · v1 · Base para evolucionar<br>Siguiente paso: sumar tus primeras referencias.</p>
+  </div>
+</footer>
+
+</body>
+</html>
